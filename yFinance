@@ -1,0 +1,8 @@
+import yfinance as yf
+
+def load_data(ticker):
+    data = yf.download(ticker, start='2015-01-01', end='2025-01-01')
+    data.reset_index(inplace=True)
+    return data
+df = load_data('AAPL')
+print(df.head())        

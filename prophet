@@ -1,0 +1,9 @@
+from prophet import Prophet
+
+def train_model(data):
+    df = data[['Date', 'Close']].rename(columns={'Date': 'ds', 'Close': 'y'})
+    model = Prophet()
+    model.fit(df)
+    future = model.make_future_dataframe(periods=365)
+    forecast = model.predict(future)
+    return forecast
